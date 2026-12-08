@@ -11,6 +11,27 @@ export class HomepageCMS {
   static async getPublicHero(
     locale: HomepageCMSLocale,
   ): Promise<PublicHomepageHero> {
+    try {
+      return await this.loadPublicHero(locale);
+    } catch (error) {
+      console.error("[HomepageCMS] public hero unavailable", error);
+      const ar = locale === "ar";
+      return {
+        eyebrow: ar ? "منصة المواهب والفرص الإبداعية" : "Talent & creative opportunities",
+        titleLine1: ar ? "اكتشف المواهب" : "Discover talent",
+        titleLine2: ar ? "مع ملامح" : "with MLAMH",
+        description: ar ? "منصة تربط المواهب بجهات الإنتاج والفرص الإبداعية." : "Connecting talent with production teams and creative opportunities.",
+        primaryCtaLabel: ar ? "تصفح المواهب" : "Browse talent",
+        primaryCtaHref: `/${locale}/talent`,
+        secondaryCtaLabel: ar ? "تصفح الفرص" : "Browse opportunities",
+        secondaryCtaHref: `/${locale}/opportunities`,
+        cards: [],
+        stats: [{ value: "", label: "" }, { value: "", label: "" }, { value: "", label: "" }],
+      };
+    }
+  }
+
+  private static async loadPublicHero(locale: HomepageCMSLocale): Promise<PublicHomepageHero> {
     const [heroResult, cardsResult] = await Promise.all([
       HomepageService.getHero(),
       HomepageService.getHeroCards(),
