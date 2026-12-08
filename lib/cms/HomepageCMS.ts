@@ -26,7 +26,7 @@ export class HomepageCMS {
         secondaryCtaLabel: ar ? "تصفح الفرص" : "Browse opportunities",
         secondaryCtaHref: `/${locale}/opportunities`,
         cards: [],
-        stats: [],
+        stats: [{ value: "", label: "" }, { value: "", label: "" }, { value: "", label: "" }],
       };
     }
   }
