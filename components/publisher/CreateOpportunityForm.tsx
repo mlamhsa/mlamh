@@ -1416,11 +1416,11 @@ work_duration: workDuration.trim() || null,
       : "Creating..."
     : postingMode === "quick"
       ? isRtl
-        ? "إرسال الفرصة السريعة للمراجعة"
-        : "Submit Quick Opportunity for Review"
+        ? "نشر الفرصة السريعة"
+        : "Publish Quick Opportunity"
       : isRtl
-        ? "إرسال المشروع للمراجعة"
-        : "Submit Project for Review"}
+        ? "نشر المشروع"
+        : "Publish Project"}
 </button>
 
             <Link

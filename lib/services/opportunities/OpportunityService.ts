@@ -37,7 +37,7 @@ export class OpportunityService {
     });
   }
 
-  static async create(data: CreateOpportunityData) {
+  static async create(data: CreateOpportunityData, publishNow = false) {
     const sourceLanguage = detectOpportunityLanguage(data.title, data.description);
     const translated = await translateOpportunityContent({
       sourceLanguage,
@@ -59,6 +59,6 @@ export class OpportunityService {
           description_en: data.description,
         };
 
-    return OpportunityRepository.create(localizedData);
+    return OpportunityRepository.create(localizedData, publishNow);
   }
 }

@@ -358,15 +358,15 @@ export default function FastQuickRequestForm({ locale, isRtl, fallbackCity }: Pr
 
             <div className="mt-7 rounded-2xl border border-white/[0.07] bg-black/30 p-4 text-xs leading-6 text-white/40">
               {isRtl
-                ? "سيتم إرسال الطلب للمراجعة وفق النظام الحالي قبل ظهوره للعامة. لا توجد أي رسوم في هذه المرحلة."
-                : "The request will follow the current review process before becoming public. There is no publishing fee at this stage."}
+                ? "سيتم نشر الطلب مباشرة بعد استكمال البيانات. لا توجد أي رسوم في هذه المرحلة."
+                : "The request will be published after the required information is complete. There is no publishing fee at this stage."}
             </div>
 
             {error ? <p className="mt-4 text-sm text-red-300">{error}</p> : null}
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <button type="button" onClick={submitRequest} disabled={loading} className="inline-flex min-h-12 items-center justify-center rounded-full bg-gold px-8 text-sm font-semibold text-black disabled:opacity-50">
-                {loading ? (isRtl ? "جارٍ الإرسال..." : "Submitting...") : (isRtl ? "إرسال الطلب للمراجعة" : "Submit request for review")}
+                {loading ? (isRtl ? "جارٍ الإرسال..." : "Submitting...") : (isRtl ? "نشر الطلب" : "Publish request")}
               </button>
               <button type="button" onClick={() => setDraft(null)} disabled={loading} className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/10 px-6 text-sm text-white/55 transition hover:border-gold/30 hover:text-gold">
                 {isRtl ? "تعديل النص" : "Edit text"}
