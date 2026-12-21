@@ -1,4 +1,5 @@
 import { BaseRepository } from "../base/BaseRepository";
+import { publicationWindow } from "@/lib/opportunities/publication-window";
 
 export const opportunityStatuses = [
   "draft",
@@ -213,13 +214,14 @@ export class OpportunityRepository extends BaseRepository {
     return data;
   }
 
-  static async create(data: CreateOpportunityData) {
+  static async create(data: CreateOpportunityData, publishNow = false) {
     const { data: opportunity, error } = await this.client()
       .from("opportunities")
       .insert({
         ...data,
-        status: "pending_review",
-        published: false,
+        ...(publishNow ? publicationWindow(data.application_days) : {}),
+        status: publishNow ? "published" : "pending_review",
+        published: publishNow,
       })
       .select("id, status, published")
       .single();

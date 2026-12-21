@@ -200,14 +200,14 @@ export default async function PublisherOpportunitiesPage({
               <div>
                 <p className="text-sm font-medium text-emerald-300">
                   {isRtl
-                    ? "تم إرسال الفرصة للمراجعة بنجاح"
-                    : "Opportunity submitted successfully"}
+                    ? "تم نشر الفرصة بنجاح"
+                    : "Opportunity published successfully"}
                 </p>
 
                 <p className="mt-2 text-sm leading-6 text-white/45">
                   {isRtl
-                    ? "فرصتك الآن قيد مراجعة فريق ملامح، وسيتم نشرها بعد اعتمادها."
-                    : "Your opportunity is now being reviewed by the MLAMH team and will be published once approved."}
+                    ? "فرصتك منشورة الآن ويمكن للمواهب التقدم إليها وفق مدة التقديم."
+                    : "Your opportunity is now published and can receive applications during the application window."}
                 </p>
               </div>
 

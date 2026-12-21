@@ -165,11 +165,11 @@ export default async function PublisherDashboardPage({
           description:
             publisher.publisher_type === "individual"
               ? isRtl
-                ? "يمكنك إنشاء الطلبات وإرسالها للمراجعة واستقبال المهتمين بعد نشرها."
-                : "You can create requests, submit them for review, and receive interested talent once published."
+                ? "يمكنك نشر الطلبات مباشرة واستقبال المهتمين."
+                : "You can publish requests directly and receive interested talent."
               : isRtl
-                ? "يمكنك إنشاء الفرص وإرسالها للمراجعة واستقبال المتقدمين بعد نشرها."
-                : "You can create opportunities, submit them for review, and receive applicants once published.",
+                ? "يمكنك نشر الفرص مباشرة واستقبال المتقدمين."
+                : "You can publish opportunities directly and receive applicants.",
         }
       : isChangesRequested
         ? {

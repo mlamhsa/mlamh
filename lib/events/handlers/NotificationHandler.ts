@@ -131,8 +131,8 @@ function buildNotification(
     case "opportunity_published":
       return {
         title: isArabic
-          ? "تم اعتماد الفرصة"
-          : "Opportunity approved",
+          ? "تم نشر الفرصة"
+          : "Opportunity published",
         body: title,
       };
 

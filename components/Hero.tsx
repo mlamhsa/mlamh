@@ -126,10 +126,17 @@ export function Hero({
 
           {/* CTAs */}
           <div className="mt-5 flex flex-wrap gap-3">
+            <Link
+              href={`/${locale}/publishers?entry=home`}
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-gold px-7 text-sm font-semibold text-black transition hover:bg-[#e0bd73]"
+            >
+              <BriefcaseBusiness size={17} />
+              {isAr ? "انشر فرصة مجانًا" : "Post a free opportunity"}
+            </Link>
             {data.primaryCtaLabel ? (
               <Link
                 href={data.primaryCtaHref}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-gold px-7 text-sm font-semibold text-black transition duration-300 hover:bg-[#e0bd73]"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.025] px-7 text-sm text-white/75 transition hover:border-gold/35 hover:text-gold"
               >
                 <UsersRound size={17} />
                 {data.primaryCtaLabel}

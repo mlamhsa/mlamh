@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { isRestrictedAccountStatus } from "@/lib/accounts/account-rules";
 
 import { requirePublisher } from "@/lib/auth/require-publisher";
 import {
@@ -171,7 +172,7 @@ export async function createOpportunityAction(
     profile.approval_status ?? "not_submitted";
 
   const isApproved = approvalStatus === "approved";
-  const isSuspended = publisher.status === "suspended";
+  const isSuspended = isRestrictedAccountStatus(publisher.status) || isRestrictedAccountStatus(profile.status);
 
   if (!isApproved) {
     throw new Error(
@@ -410,13 +411,13 @@ export async function createOpportunityAction(
     work_duration: cleanWorkDuration || null,
     role_requirements: normalizedRoleRequirements,
     company_name: publisherDisplayName,
-  });
+  }, true);
 
   try {
     await createEvent({
-      type: EVENT_TYPES.opportunity_pending_review,
-      target: EVENT_TARGETS.ADMIN,
-      targetId: "admin",
+      type: EVENT_TYPES.opportunity_published,
+      target: EVENT_TARGETS.PUBLISHER,
+      targetId: publisher.id,
       actorId: publisher.id,
       metadata: {
         opportunityId: opportunity.id,
@@ -434,7 +435,7 @@ export async function createOpportunityAction(
     });
   } catch (eventError) {
     console.error(
-      "Failed to create opportunity review event:",
+      "Failed to create opportunity publication event:",
       eventError,
     );
   }
@@ -447,10 +448,10 @@ export async function createOpportunityAction(
   return {
     success: true,
     opportunityId: opportunity.id,
-    status: "pending_review",
+    status: "published",
     message:
       safeLocale === "ar"
-        ? "تم إرسال الفرصة إلى فريق ملامح للمراجعة، وستُنشر بعد اعتمادها."
-        : "Your opportunity has been submitted for review and will be published after approval.",
+        ? "تم نشر الفرصة بنجاح."
+        : "Your opportunity has been published successfully.",
   };
 }

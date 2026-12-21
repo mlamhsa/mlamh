@@ -1,3 +1,4 @@
+import { publicationWindow } from "@/lib/opportunities/publication-window";
 import { isRestrictedAccountStatus } from "@/lib/accounts/account-rules";
 import { isCountryCode } from "@/lib/markets/countries";
 import { isMarketFeatureEnabled, resolveMarketCurrency } from "@/lib/markets/config";
@@ -92,10 +93,6 @@ export async function createMobilePublisherOpportunityDraft(userId: string, inpu
   if (publisherError) return { ok: false as const, code: "PUBLISHER_LOOKUP_FAILED" as const };
   if (!publisher) return { ok: false as const, code: "PUBLISHER_NOT_FOUND" as const };
   if (isRestrictedAccountStatus(publisher.status)) return { ok: false as const, code: "ACCOUNT_RESTRICTED" as const };
-  const organizationRequiresVerification = publisher.publisher_type !== "individual";
-  if (organizationRequiresVerification && !(publisher.verified === true && publisher.verification_status === "verified")) {
-    return { ok: false as const, code: "PUBLISHER_NOT_VERIFIED" as const };
-  }
 
   const companyName = publisher.company_name || publisher.contact_name || "MLAMH Publisher";
   const marketCandidate = requestedCountryCode || cleanText(publisher.country_code, 2).toUpperCase() || "SA";
@@ -106,6 +103,10 @@ export async function createMobilePublisherOpportunityDraft(userId: string, inpu
   if (requestedCurrency && requestedCurrency !== marketCurrency) return { ok: false as const, code: "INVALID_CURRENCY" as const };
   const currency = compensationType === "unpaid" ? null : marketCurrency;
 
+  const window = publicationWindow(applicationDays);
+  const starts = applicationStartDate ?? window.application_start_date;
+  const deadline = applicationDeadline ?? window.application_deadline;
+  if (deadline < starts || deadline < window.application_start_date) return { ok: false as const, code: "INVALID_APPLICATION_WINDOW" as const };
   const { data: opportunity, error: insertError } = await supabase.from("opportunities").insert({
     title,
     description,
@@ -115,8 +116,8 @@ export async function createMobilePublisherOpportunityDraft(userId: string, inpu
     city_en: city || null,
     company_name: companyName,
     publisher_id: publisher.id,
-    status: "pending_review",
-    published: false,
+    status: "published",
+    published: true,
     posting_mode: postingMode,
     compensation_type: compensationType,
     budget: compensationType === "unpaid" ? null : budget || null,
@@ -131,8 +132,8 @@ export async function createMobilePublisherOpportunityDraft(userId: string, inpu
     work_date: workDate,
     work_time: workTime,
     work_duration: workDuration,
-    application_start_date: applicationStartDate,
-    application_deadline: applicationDeadline,
+    application_start_date: starts,
+    application_deadline: deadline,
     role_requirements: roleRequirements,
   }).select("id,title,status,published,country_code,created_at").single();
 

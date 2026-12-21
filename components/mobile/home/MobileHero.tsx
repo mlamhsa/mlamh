@@ -76,6 +76,14 @@ export function MobileHero({
           </span>
         </Link>
 
+        <Link
+          href={`/${locale}/publishers?entry=home`}
+          className="relative z-10 mt-4 flex min-h-14 items-center justify-center gap-2 rounded-[1.15rem] bg-gold px-4 text-center text-sm font-semibold text-black transition active:scale-[0.985]"
+        >
+          {isArabic ? "انشر فرصة مجانًا" : "Post a free opportunity"}
+          <DirectionArrow size={16} />
+        </Link>
+
         <div className="relative z-10 mt-4 grid grid-cols-2 gap-3">
           {data.primaryCtaLabel ? (
             <Link
